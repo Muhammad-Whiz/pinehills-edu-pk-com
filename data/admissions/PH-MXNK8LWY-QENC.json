@@ -1,0 +1,22 @@
+{
+  "id": "cmxnk8lwz001plb07ppd1mw5s",
+  "ref": "PH-MXNK8LWY-QENC",
+  "fullName": "Prod Durability Probe",
+  "email": "prod-probe@pinehills-test.example",
+  "phone": "+92 300 7777777",
+  "gender": "Male",
+  "dob": null,
+  "cnic": "17301-7777777-3",
+  "program": "BS Nursing",
+  "guardianName": "Prod Guardian",
+  "guardianPhone": null,
+  "address": "Prod Probe Lane, Abbottabad",
+  "city": null,
+  "prevSchool": "Prod Probe School",
+  "prevQualification": "F.Sc Pre-Medical",
+  "prevMarks": "88%",
+  "remarks": null,
+  "status": "NEW",
+  "createdAt": "2026-12-14T17:42:23.219Z",
+  "updatedAt": "2026-12-14T17:42:23.219Z"
+}
