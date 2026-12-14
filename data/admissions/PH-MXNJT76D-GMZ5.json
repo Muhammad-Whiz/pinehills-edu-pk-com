@@ -1,0 +1,22 @@
+{
+  "id": "cmxnjt76f0000n2p69ktfjrtc",
+  "ref": "PH-MXNJT76D-GMZ5",
+  "fullName": "Log Probe",
+  "email": "log-probe@pinehills-test.example",
+  "phone": "+92 300 1111111",
+  "gender": "Female",
+  "dob": null,
+  "cnic": "17301-2222222-9",
+  "program": "BS Nursing",
+  "guardianName": "Probe Guardian",
+  "guardianPhone": null,
+  "address": "Probe Lane, Abbottabad",
+  "city": null,
+  "prevSchool": "Probe School",
+  "prevQualification": "FSc",
+  "prevMarks": "80%",
+  "remarks": null,
+  "status": "NEW",
+  "createdAt": "2026-12-14T17:30:24.279Z",
+  "updatedAt": "2026-12-14T17:30:24.279Z"
+}
