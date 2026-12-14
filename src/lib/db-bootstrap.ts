@@ -1,10 +1,10 @@
 import { getDb } from '@/lib/db'
 import { seedPrograms, seedLeaders, seedBoard, seedNews, seedGallery, seedStats, welfareResources } from '@/lib/seed-data'
 import { CONTENT_DEFAULTS } from '@/lib/site'
+import { durableEnabled, durableGetJson, durableListDir } from '@/lib/durable'
 
 // Runtime DDL guard for production (Vercel serverless, file:/tmp/pinehills.db):
 // creates every table if missing and seeds default content when empty.
-let done: Promise<void> | null = null
 
 const DDL = [
   `CREATE TABLE IF NOT EXISTS "Program" (
@@ -123,9 +123,18 @@ const DDL = [
   )`,
 ]
 
+// Memoize on globalThis: Turbopack can compile several chunk instances of this
+// module in one server process, and a fresh instance re-running hydration could
+// revert just-written rows with a stale durable snapshot. One boot per process.
+const globalForBootstrap = globalThis as unknown as {
+  __pinehillsSchemaReady?: Promise<void>
+}
+
 export function ensureSchema(): Promise<void> {
-  if (!done) done = run()
-  return done
+  if (!globalForBootstrap.__pinehillsSchemaReady) {
+    globalForBootstrap.__pinehillsSchemaReady = run()
+  }
+  return globalForBootstrap.__pinehillsSchemaReady
 }
 
 async function run(): Promise<void> {
@@ -134,6 +143,117 @@ async function run(): Promise<void> {
     await prisma.$executeRawUnsafe(stmt)
   }
   await seedIfEmpty(prisma)
+  try {
+    await hydrateFromDurable(prisma)
+  } catch (error) {
+    console.error('[durable] hydration failed:', error instanceof Error ? error.message : error)
+  }
+}
+
+// Cold-start rehydration from the durable GitHub store (branch "data").
+// Admin truth wins over seeds: whenever a durable file exists it replaces the
+// seeded rows for that collection. Row stores (applications, messages) upsert
+// per file. All failures bubble to run() which logs verbatim and never breaks
+// the boot path.
+type Rec = Record<string, unknown>
+type PrismaLite = Awaited<ReturnType<typeof getDb>>
+type CollectionDelegate = {
+  deleteMany: () => Promise<unknown>
+  createMany: (args: { data: unknown }) => Promise<unknown>
+}
+
+const DATE_FIELDS = ['createdAt', 'updatedAt', 'date']
+
+function reviveDates(rows: Rec[]): Rec[] {
+  return rows.map((row) => {
+    const out: Rec = { ...row }
+    for (const field of DATE_FIELDS) {
+      if (typeof out[field] === 'string') out[field] = new Date(out[field] as string)
+    }
+    return out
+  })
+}
+
+function withoutId(row: Rec): Rec {
+  const out: Rec = { ...row }
+  delete out.id
+  return out
+}
+
+async function replaceCollection(delegate: CollectionDelegate, rows: Rec[]): Promise<void> {
+  if (!rows.length) return
+  await delegate.deleteMany()
+  await delegate.createMany({ data: reviveDates(rows) })
+}
+
+async function hydrateFromDurable(prisma: PrismaLite): Promise<void> {
+  if (!durableEnabled()) return
+  // P2002-safe: concurrent cold instances can race the same hydration.
+  const safe = async (fn: () => Promise<unknown>): Promise<void> => {
+    try {
+      await fn()
+    } catch (error) {
+      const code = (error as { code?: string })?.code
+      if (code !== 'P2002') throw error
+    }
+  }
+
+  const content = await durableGetJson<Rec[]>('data/site/content.json')
+  if (content) await replaceCollection(prisma.siteContent as unknown as CollectionDelegate, content)
+
+  const programs = await durableGetJson<Rec[]>('data/site/programs.json')
+  if (programs) await replaceCollection(prisma.program as unknown as CollectionDelegate, programs)
+
+  const faculty = await durableGetJson<Rec[]>('data/site/faculty.json')
+  if (faculty) await replaceCollection(prisma.facultyMember as unknown as CollectionDelegate, faculty)
+
+  const news = await durableGetJson<Rec[]>('data/site/news.json')
+  if (news) await replaceCollection(prisma.newsPost as unknown as CollectionDelegate, news)
+
+  const gallery = await durableGetJson<Rec[]>('data/site/gallery.json')
+  if (gallery) await replaceCollection(prisma.galleryItem as unknown as CollectionDelegate, gallery)
+
+  const subscribers = await durableGetJson<Rec[]>('data/site/subscribers.json')
+  if (subscribers) {
+    for (const row of subscribers) {
+      const email = typeof row.email === 'string' ? row.email : ''
+      if (!email) continue
+      await safe(() =>
+        prisma.subscriber.upsert({
+          where: { email },
+          update: {},
+          create: reviveDates([row])[0] as never,
+        })
+      )
+    }
+  }
+
+  const appFiles = await durableListDir('data/admissions')
+  for (const file of appFiles) {
+    const row = await durableGetJson<Rec>(`data/admissions/${file}`)
+    if (!row || typeof row.ref !== 'string') continue
+    await safe(() =>
+      prisma.application.upsert({
+        where: { ref: row.ref as string },
+        update: withoutId(row) as never,
+        create: reviveDates([row])[0] as never,
+      })
+    )
+  }
+
+  const msgFiles = await durableListDir('data/messages')
+  for (const file of msgFiles) {
+    const row = await durableGetJson<Rec>(`data/messages/${file}`)
+    if (!row || typeof row.id !== 'string') continue
+    const id = row.id as string
+    await safe(() =>
+      prisma.contactMessage.upsert({
+        where: { id },
+        update: withoutId(row) as never,
+        create: reviveDates([row])[0] as never,
+      })
+    )
+  }
 }
 
 async function seedIfEmpty(prisma: Awaited<ReturnType<typeof getDb>>): Promise<void> {
