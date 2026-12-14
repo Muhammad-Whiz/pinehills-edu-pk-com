@@ -1,0 +1,1179 @@
+{
+ "live": {
+  "A-006": {
+   "tool": "Data app import/export",
+   "gaps": [
+    "export to shapefile and KML (export is GeoJSON and CSV today)"
+   ],
+   "note": "import verified end to end: GeoJSON, CSV/WKT, KML, KMZ, zipped shapefile, GeoPackage, GML and DXF with real fixtures; export: GeoJSON with precision control and CSV"
+  },
+  "A-020": {
+   "tool": "Data app attribute table + map identify",
+   "gaps": [
+    "conditional formatting",
+    "incremental serving beyond ~50k rows"
+   ]
+  },
+  "A-029": {
+   "tool": "Map app layer tree",
+   "gaps": [
+    "nested groups",
+    "drag reorganization (buttons provided instead)",
+    "undo of visibility"
+   ]
+  },
+  "A-038": {
+   "tool": "Analysis buffer",
+   "gaps": [
+    "field-driven distances",
+    "cap/join/side options",
+    "dissolve by attribute"
+   ],
+   "note": "fixed-distance buffers with recorded parameters; geodesic approximation disclosed in the tool"
+  },
+  "A-053": {
+   "tool": "Analysis nearest feature",
+   "gaps": [
+    "batch k-nearest capped at 2000 features per run",
+    "planar mode"
+   ]
+  },
+  "A-054": {
+   "tool": "Analysis summarize by area",
+   "gaps": [
+    "weighted statistics",
+    "min/max beyond count/sum/mean are included",
+    "unmatched handling reports outside-count"
+   ]
+  },
+  "A-062": {
+   "tool": "Analysis select by location",
+   "gaps": [
+    "predicate set limited to within-distance and inside-polygon",
+    "selection composition with interactive selection"
+   ]
+  },
+  "A-066": {
+   "tool": "Map measure tool",
+   "gaps": [
+    "planar mode (geodesic only)",
+    "angle measurement limited to segment bearings"
+   ]
+  },
+  "A-070": {
+   "tool": "Map notes (location-anchored markup)",
+   "gaps": [
+    "assignee tracking",
+    "reply threads",
+    "thread import/export"
+   ]
+  },
+  "B-003": {
+   "tool": "Analysis missing line",
+   "gaps": [
+    "multi-setup session storage"
+   ]
+  },
+  "B-008": {
+   "tool": "Analysis area and perimeter",
+   "gaps": [
+    "arc/curve segments",
+    "traverse closure editing"
+   ]
+  },
+  "B-010": {
+   "tool": "Surveying app traverse entry and closure analysis",
+   "gaps": [
+    "GNSS vector input"
+   ]
+  },
+  "C-008": {
+   "tool": "Topo app gridded DEM interpolation",
+   "gaps": [
+    "kriging and variogram variants live in Research",
+    "anisotropic models"
+   ]
+  },
+  "C-014": {
+   "tool": "Topo app contour generation",
+   "gaps": [
+    "smoothing and generalization (C-016 stays planned)",
+    "label placement"
+   ]
+  },
+  "C-018": {
+   "tool": "Topo app spot elevation queries",
+   "gaps": [
+    "adaptive densification (C-019 stays planned)"
+   ],
+   "note": "batch sampling along drawn lines included; slope is an approximate estimate from offset samples"
+  },
+  "C-020": {
+   "tool": "Topo app slope analysis",
+   "gaps": [
+    "slope units beyond degrees"
+   ]
+  },
+  "C-021": {
+   "tool": "Topo app aspect analysis",
+   "gaps": [
+    "aspect-driven products"
+   ]
+  },
+  "C-022": {
+   "tool": "Topo app hillshade and relief shading",
+   "gaps": [
+    "multi-directional hillshade"
+   ]
+  },
+  "D-001": {
+   "tool": "Layout studio + print sheet composer",
+   "gaps": [
+    "region presets are fixed percent tilings",
+    "no free-drag items or plotter page sizes"
+   ],
+   "note": "A4 portrait sheet from live map state: title block, map snapshot, north arrow, computed scale bar, center coordinates in DD, DMS and MGRS, layer, sketch and notes tables; printed through the browser print pipeline"
+  },
+  "D-007": {
+   "tool": "Print sheet + Layout studio: legend builder",
+   "gaps": [
+    "no patch shapes or multi-column flow"
+   ]
+  },
+  "D-008": {
+   "tool": "Layout: scale bar and scale text",
+   "gaps": [
+    "representative fraction assumes 96 dpi CSS sheet"
+   ]
+  },
+  "E-021": {
+   "tool": "RS app spectral index library with zonal statistics and change",
+   "gaps": [
+    "atmospheric correction inputs",
+    "radiometric calibration"
+   ]
+  },
+  "E-035": {
+   "tool": "Raster Lab: bi-temporal change detection",
+   "gaps": [
+    "differencing only; no change vector analysis or training-based thresholds"
+   ]
+  },
+  "F-001": {
+   "tool": "Drone app lawn-mower mission planner",
+   "gaps": [
+    "terrain-following altitude",
+    "double grid",
+    "corridor and orbit missions"
+   ]
+  },
+  "F-006": {
+   "tool": "Drone app altitude and GSD calculator",
+   "gaps": [
+    "lens distortion model"
+   ]
+  },
+  "F-008": {
+   "tool": "Drone app battery-aware mission budgeting",
+   "gaps": [
+    "no real flight-controller uplink",
+    "wind drift modeled as speed penalty only"
+   ]
+  },
+  "G-011": {
+   "tool": "3D app: terrain vertical exaggeration control",
+   "gaps": [
+    "scene-wide exaggeration only",
+    "export watermark is a caption bar"
+   ]
+  },
+  "H-004": {
+   "tool": "Geohaz app strike and dip solved from surveyed XYZ points (least squares plane)",
+   "gaps": [
+    "field device capture integration",
+    "attitude quality flags beyond RMS"
+   ]
+  },
+  "H-006": {
+   "tool": "Geohaz app stereonet projection, density grid and Fisher structural statistics",
+   "gaps": [
+    "contour smoothing",
+    "plot export"
+   ]
+  },
+  "I-001": {
+   "tool": "Hydrology: DEM hydrologic conditioning (fill sinks)",
+   "gaps": [
+    "breach variant not implemented",
+    "no preserve-depressions flag"
+   ]
+  },
+  "I-002": {
+   "tool": "Hydrology: D8 flow directions",
+   "gaps": [
+    "D-infinity and MFD methods not offered"
+   ]
+  },
+  "I-003": {
+   "tool": "Hydrology: flow accumulation",
+   "gaps": [
+    "full accumulation raster not downloadable (summary + preview only)",
+    "no area-weighted variant"
+   ]
+  },
+  "I-005": {
+   "tool": "Hydrology: drainage network extraction",
+   "gaps": [
+    "no vector export of the network as GeoJSON lines",
+    "cell-count threshold only"
+   ]
+  },
+  "I-006": {
+   "tool": "Hydrology: Strahler stream ordering",
+   "gaps": [
+    "per-cell ordering, not per-branch segments"
+   ]
+  },
+  "I-007": {
+   "tool": "Hydrology: watershed delineation",
+   "gaps": [
+    "one outlet per call",
+    "no pour-point snapping"
+   ]
+  },
+  "J-014": {
+   "tool": "Environment app Gaussian plume dispersion",
+   "gaps": [
+    "steady-state only",
+    "no time-varying or CFD dispersion",
+    "single source"
+   ]
+  },
+  "K-018": {
+   "tool": "Ag app FAO-56 crop water use (ETc = Kc x ET0 from Open-Meteo archive)",
+   "gaps": [
+    "no irrigation scheduling optimizer",
+    "no soil moisture probe integration"
+   ]
+  },
+  "L-007": {
+   "tool": "Built Env app cut and fill volumes between two DEM grids with depth ranges and balance",
+   "gaps": [
+    "TIN-based volumes",
+    "mass haul diagram"
+   ]
+  },
+  "M-005": {
+   "tool": "Urban app zoning capacity calculator",
+   "gaps": [
+    "no ordinance database",
+    "no buildout phasing"
+   ]
+  },
+  "M-026": {
+   "tool": "Urban app parcel subdivision",
+   "gaps": [
+    "no consolidation geometry",
+    "concave parcels use strip slicing only"
+   ]
+  },
+  "N-002": {
+   "tool": "Survey app IDW bathymetric gridding",
+   "gaps": [
+    "TIN and kriging variants",
+    "anisotropic scaling"
+   ]
+  },
+  "N-007": {
+   "tool": "Survey app marching squares contours and shoalest sounding selection",
+   "gaps": [
+    "contour smoothing and labelling"
+   ]
+  },
+  "N-013": {
+   "tool": "Survey app DSAS-style transect change analysis",
+   "gaps": [
+    "shoreline extraction from imagery"
+   ]
+  },
+  "N-016": {
+   "tool": "Survey app SLR bathtub inundation with sea connectivity",
+   "gaps": [
+    "hydrodynamic routing",
+    " tidal datum integration"
+   ]
+  },
+  "N-018": {
+   "tool": "Survey app NOAA CO-OPS tide ingestion with reduced harmonic fit",
+   "gaps": [
+    "full constituent set",
+    "non-US station coverage"
+   ]
+  },
+  "O-005": {
+   "tool": "Field app custom data collection forms",
+   "gaps": [
+    "form logic branching"
+   ]
+  },
+  "O-011": {
+   "tool": "Field app dispatch summary board",
+   "gaps": [
+    "assignment dispatch to devices"
+   ]
+  },
+  "O-014": {
+   "tool": "Field app real-time submission validation",
+   "gaps": [
+    "QA flag workflows"
+   ]
+  },
+  "O-025": {
+   "tool": "Map measure + save observation + GPS position button",
+   "gaps": [
+    "native field app packaging"
+   ]
+  },
+  "P-020": {
+   "tool": "Geo AI app robust anomaly detection",
+   "gaps": [
+    "no streaming detection"
+   ]
+  },
+  "Q-010": {
+   "tool": "Governance app ISO 19115 core metadata editor",
+   "gaps": [
+    "full 19115 profile",
+    "XML export"
+   ]
+  },
+  "Q-011": {
+   "tool": "Governance app metadata validation",
+   "gaps": [
+    "schema-driven custom profiles"
+   ]
+  },
+  "Q-014": {
+   "tool": "Governance app lineage edge list",
+   "gaps": [
+    "column-level lineage",
+    "graph visual layout"
+   ]
+  },
+  "Q-017": {
+   "tool": "Governance app quality rule engine",
+   "gaps": [
+    "cross-dataset rules",
+    "scheduled runs"
+   ]
+  },
+  "Q-018": {
+   "tool": "Governance app data profiling reports",
+   "gaps": [
+    "incremental profiling beyond memory scale"
+   ]
+  },
+  "Q-019": {
+   "tool": "Governance app geometry validity profiling",
+   "gaps": [
+    "pinch and spike detection",
+    "covers beyond the 2000 segment cap"
+   ]
+  },
+  "R-003": {
+   "tool": "Research app Global Moran's I with seeded permutation p-values and knn or distance-band weights",
+   "gaps": [
+    "LISA cluster map rendering",
+    "bivariate Moran"
+   ]
+  },
+  "R-021": {
+   "tool": "Stats: correlation significance machinery, now with the Research app permutation engine and spatial weights",
+   "gaps": [
+    "no LISA local indicators"
+   ]
+  },
+  "S-004": {
+   "tool": "Admin app RBAC policy engine over persisted grants",
+   "gaps": [
+    "identity provider binding (roles presented via x-geoos-role)",
+    "row and column level security"
+   ]
+  },
+  "S-005": {
+   "tool": "Admin app custom roles and permission matrix",
+   "gaps": [
+    "role hierarchies"
+   ]
+  },
+  "S-016": {
+   "tool": "Admin app usage metering",
+   "gaps": [
+    "per-key attribution"
+   ]
+  },
+  "S-018": {
+   "tool": "Admin app resource quotas",
+   "gaps": [
+    "hard enforcement middleware"
+   ]
+  },
+  "S-019": {
+   "tool": "Admin app quota projection and budget alerts",
+   "gaps": [
+    "seasonality in the trend model"
+   ]
+  },
+  "S-020": {
+   "tool": "Admin app append-only audit log",
+   "gaps": [
+    "export and retention policy"
+   ]
+  },
+  "T-014": {
+   "tool": "Layout + Reports: headers, footers, page numbering",
+   "gaps": [
+    "fixed two-page model; overflow beyond 40 rows reported honestly"
+   ]
+  },
+  "T-021": {
+   "tool": "Export app: 8-format unified export engine",
+   "gaps": [
+    "no third-party driver plugin registry"
+   ]
+  },
+  "T-022": {
+   "tool": "Data app GeoJSON export",
+   "gaps": [
+    "property type coercion",
+    "non-WGS84 CRS declaration (export is RFC 7946 WGS84)"
+   ]
+  },
+  "T-024": {
+   "tool": "Export app: shapefile (.shp .shx .dbf .prj) writer",
+   "gaps": [
+    "Z/M shape types not written",
+    "2D only"
+   ]
+  },
+  "T-025": {
+   "tool": "Export app: KML/KMZ export with ExtendedData",
+   "gaps": [
+    "styles fixed per geometry kind, not per-feature symbology"
+   ]
+  },
+  "T-027": {
+   "tool": "Data app CSV export",
+   "gaps": [
+    "CSVW schema metadata",
+    "styled Excel workbooks"
+   ]
+  },
+  "U-022": {
+   "tool": "API Playground: live endpoint console",
+   "gaps": [
+    "terminal UI remains the Console app"
+   ]
+  },
+  "V-009": {
+   "tool": "Disaster app flood loss estimation",
+   "gaps": [
+    "flood curves only",
+    "no aggregate portfolio modules"
+   ]
+  },
+  "W-019": {
+   "tool": "Intel app hotspot KDE and DBSCAN; Search app geocoding quality hint",
+   "gaps": [
+    "user-supplied incidents only, no call feed integration",
+    "no batch record geocoding",
+    "no match-rate statistics panel"
+   ]
+  },
+  "X-016": {
+   "tool": "Cadastre: parcel fabric conformance audit",
+   "gaps": [
+    "tolerances fixed, not per-fabric policy"
+   ]
+  },
+  "Y-006": {
+   "tool": "Network: distance service areas",
+   "gaps": [
+    "no time isochrones",
+    "edge-based approximation, no polygon boundary output"
+   ]
+  },
+  "Y-021": {
+   "tool": "Network: linear referencing",
+   "gaps": [
+    "no asset attribute event editing against measures"
+   ]
+  },
+  "Z-003": {
+   "tool": "Utilities app connectivity tracing and isolation planning",
+   "gaps": [
+    "directed and switch-aware tracing"
+   ]
+  },
+  "Z-006": {
+   "tool": "Utilities app outage footprint and restoration ordering",
+   "gaps": [
+    "crew scheduling optimisation"
+   ]
+  },
+  "Z-008": {
+   "tool": "Utilities app least-cost route alternatives",
+   "gaps": [
+    "multiple ranked alternatives",
+    "cost surfaces from raster data"
+   ]
+  },
+  "Z-009": {
+   "tool": "Utilities app constraint screening for routing",
+   "gaps": [
+    "soft versus hard constraint classes"
+   ]
+  },
+  "Z-010": {
+   "tool": "Utilities app 49 CFR 192.5 class location analysis",
+   "gaps": [
+    "structure counts from live imagery"
+   ]
+  }
+ },
+ "partial": {
+  "A-001": {
+   "tool": "Projects app",
+   "gaps": [
+    "query definitions",
+    "tool settings persistence",
+    "bookmarks beyond saved view"
+   ]
+  },
+  "A-014": {
+   "tool": "Raster ingest and display (GeoTIFF, COG)",
+   "gaps": [
+    "stretch modes beyond per band min/max (percentage, standard deviation)",
+    "palette and multi-band combination UI",
+    "reprojection of non WGS84 rasters",
+    "IMG and NetCDF formats",
+    "overview and pyramid management"
+   ],
+   "note": "GeoTIFF/COG drivers parse real files (geotiff.js): width, height, bands, bits, nodata, tiling, EPSG geokeys, bbox and per band stats; RGBA preview PNG with nodata transparency renders on the map via image overlay plus a WGS84 footprint polygon; non WGS84 CRS stored honestly without reprojection"
+  },
+  "A-021": {
+   "tool": "Table app: per-feature property editor",
+   "gaps": [
+    "no expression engine or virtual fields",
+    "no bulk apply"
+   ]
+  },
+  "A-048": {
+   "tool": "Converter + single canvas CRS",
+   "gaps": [
+    "true on-the-fly multi-CRS layer rendering"
+   ]
+  },
+  "A-052": {
+   "tool": "Analysis classify + attribute read",
+   "gaps": [
+    "match policies (all matches, largest overlap)",
+    "line/polygon predicates",
+    "cardinality reporting"
+   ]
+  },
+  "A-067": {
+   "tool": "Map coordinate readout (DD, DMS, UTM)",
+   "gaps": [
+    "live raster/DEM value under cursor",
+    "user-chosen alternate CRS beyond UTM"
+   ]
+  },
+  "A-073": {
+   "tool": "Map custom XYZ basemap",
+   "gaps": [
+    "MBTiles/PMTiles archives",
+    "vector tile styles"
+   ]
+  },
+  "B-001": {
+   "tool": "Console: bearing and distance",
+   "gaps": [
+    "forward solution only; no inverse COGO solve"
+   ]
+  },
+  "B-011": {
+   "tool": "Surveying app compass (Bowditch) traverse adjustment",
+   "gaps": [
+    "transit rule variant",
+    "Crandall variant",
+    "least squares adjustment"
+   ]
+  },
+  "D-003": {
+   "tool": "Layout studio: template composition and round trip",
+   "gaps": [
+    "no persisted gallery store or thumbnail browser"
+   ]
+  },
+  "D-006": {
+   "tool": "Reports: data-bound layout elements",
+   "gaps": [
+    "no expression tokens or per-page dynamic text"
+   ]
+  },
+  "D-009": {
+   "tool": "Layout: north arrow",
+   "gaps": [
+    "one fixed north arrow; no declination or style library"
+   ]
+  },
+  "D-010": {
+   "tool": "Map graticule",
+   "gaps": [
+    "projected coordinate grids",
+    "frame ticks",
+    "label format beyond DD and DMS"
+   ]
+  },
+  "D-050": {
+   "tool": "Export app: SVG vector export",
+   "gaps": [
+    "no PDF output",
+    "flat single-canvas SVG, no print layer groups"
+   ]
+  },
+  "E-025": {
+   "tool": "Raster Lab: multiband display builder",
+   "gaps": [
+    "no gamma or dithering",
+    "no saved display profiles",
+    "no std-dev stretch variant"
+   ]
+  },
+  "F-018": {
+   "tool": "Drone app GCP plan recommendations",
+   "gaps": [
+    "no persistent GCP database",
+    "no checkpoint residual analysis"
+   ]
+  },
+  "G-001": {
+   "tool": "3D app: local GeoTIFF terrain viewport",
+   "gaps": [
+    "no WGS84 ellipsoid globe or Cesium",
+    "no imagery basemaps",
+    "single-file 8 MB uploads"
+   ]
+  },
+  "G-008": {
+   "tool": "3D app: DEM-driven surface",
+   "gaps": [
+    "no draping of independent imagery rasters",
+    "no vector clamp modes"
+   ]
+  },
+  "H-002": {
+   "tool": "Geohaz app fault trace buffer with asset exposure counting",
+   "gaps": [
+    "kinematic attribute capture",
+    "lineament extraction"
+   ]
+  },
+  "H-003": {
+   "tool": "Raster Lab: hillshade ingredient for lineament work",
+   "gaps": [
+    "no curvature or directional filters",
+    "no suggestion overlay editor"
+   ]
+  },
+  "H-029": {
+   "tool": "Raster Lab: geophysical raster overlay inputs",
+   "gaps": [
+    "no pseudocolor legends",
+    "no units/acquisition metadata forms"
+   ]
+  },
+  "I-010": {
+   "tool": "Hydrology: drainage density inputs",
+   "gaps": [
+    "no drainage-density metric exposed",
+    "no per-subbasin breakdown"
+   ]
+  },
+  "J-013": {
+   "tool": "Environment app live air quality panel",
+   "gaps": [
+    "CAMS model fields, not satellite column retrievals",
+    "point locations only"
+   ]
+  },
+  "J-015": {
+   "tool": "Environment app water quality index calculator",
+   "gaps": [
+    "manual readings only",
+    "no sampling program management or sensor ingestion"
+   ]
+  },
+  "J-049": {
+   "tool": "Environment app noise attenuation calculator",
+   "gaps": [
+    "point source propagation only",
+    "no gridded noise map"
+   ]
+  },
+  "K-001": {
+   "tool": "Workflows: parcel area ledger + Ag app parcel geometry audit",
+   "gaps": [
+    "no farm hierarchy or cropping history",
+    "no tenant or ownership links"
+   ]
+  },
+  "K-002": {
+   "tool": "Ag app heat-unit zoning from raster band statistics",
+   "gaps": [
+    "multi-layer clustering",
+    "k-means management zones",
+    "zone editor"
+   ]
+  },
+  "K-003": {
+   "tool": "Raster Lab: single-scene NDVI + Ag app canopy cover fraction on 4-band rasters",
+   "gaps": [
+    "no multi-date time series",
+    "no cloud masking or smoothing",
+    "no per-field statistics rollup"
+   ]
+  },
+  "K-006": {
+   "tool": "Ag app growing degree days and frost dates on a real archive window",
+   "gaps": [
+    "crop-specific phenology stage models",
+    "satellite greening curve fusion"
+   ]
+  },
+  "K-028": {
+   "tool": "Raster Lab: disturbance gain/loss primitive",
+   "gaps": [
+    "no dense time-series or attribution confidence"
+   ]
+  },
+  "K-043": {
+   "tool": "Workflows: acreage ledger packages",
+   "gaps": [
+    "no claim package assembly"
+   ]
+  },
+  "L-001": {
+   "tool": "Built Env app horizontal alignment geometry (chainage, bearings, curvature radii)",
+   "gaps": [
+    "vertical profile design",
+    "superelevation",
+    "assemblies and templates"
+   ]
+  },
+  "L-043": {
+   "tool": "Workflows: road buffer ROW band",
+   "gaps": [
+    "centroid classification, not polygon clipping",
+    "no variable station-width ROW tables"
+   ]
+  },
+  "L-045": {
+   "tool": "Workflows: property impact screening",
+   "gaps": [
+    "no acquired-vs-required tracking",
+    "classification approximated by centroid"
+   ]
+  },
+  "L-055": {
+   "tool": "Export app: multi-format handover export",
+   "gaps": [
+    "no curated handover bundle with manifest/metadata files"
+   ]
+  },
+  "M-009": {
+   "tool": "Workflows: density proxy audit",
+   "gaps": [
+    "feature-count density proxy only",
+    "no dasymetric weighting or population counts"
+   ]
+  },
+  "M-010": {
+   "tool": "Workflows: density audit QC",
+   "gaps": [
+    "no dasymetric refinement QC"
+   ]
+  },
+  "M-012": {
+   "tool": "Urban app transit catchment",
+   "gaps": [
+    "circular-equivalent catchment, not true network isochrones"
+   ]
+  },
+  "M-018": {
+   "tool": "Search app: municipal place cross-check",
+   "gaps": [
+    "no QA rules or change tracking"
+   ]
+  },
+  "M-020": {
+   "tool": "Built Env app 2D setback envelope check against parcel orientation and roads",
+   "gaps": [
+    "3D envelope and FAR",
+    "buildout capacity"
+   ]
+  },
+  "M-028": {
+   "tool": "Built Env app walkability prototype composite (intersection density, land-use mix, network density, dead-end ratio)",
+   "gaps": [
+    "calibrated weights",
+    "mode-specific networks"
+   ]
+  },
+  "M-029": {
+   "tool": "Built Env app street connectivity audit (intersections, dead ends, blocks, cyclomatic number)",
+   "gaps": [
+    "permeability metrics beyond blocks",
+    "directed network analysis"
+   ]
+  },
+  "M-044": {
+   "tool": "Urban app weighted overlay suitability",
+   "gaps": [
+    "generic parcel scoring, not assembly-specific feasibility"
+   ]
+  },
+  "M-045": {
+   "tool": "Built Env app land-use mix Shannon entropy with class shares",
+   "gaps": [
+    "service-type classification",
+    "neighborhood partitioning"
+   ]
+  },
+  "N-014": {
+   "tool": "Coastal app coastal vulnerability index (elevation, wave exposure, tidal range ranks + class labels)",
+   "gaps": [
+    "geomorphology and shoreline change rate factors",
+    "map-registered rank layer rendering"
+   ]
+  },
+  "N-017": {
+   "tool": "Coastal app beach transect slope from DEM or elevation samples",
+   "gaps": [
+    "survey file import formats",
+    "profile smoothing"
+   ]
+  },
+  "N-021": {
+   "tool": "Marine: sea surface temperature readouts",
+   "gaps": [
+    "no map-registered SST imagery or animation frames"
+   ]
+  },
+  "N-023": {
+   "tool": "Marine: ocean current readouts",
+   "gaps": [
+    "no particle-advection renderer"
+   ]
+  },
+  "O-034": {
+   "tool": "Workflows: straight-line route guidance",
+   "gaps": [
+    "no road-network routing or live navigation"
+   ]
+  },
+  "P-021": {
+   "tool": "Geo AI app attribute anomaly scoring",
+   "gaps": [
+    "attribute anomalies, not time-series sensor streams",
+    "batch only"
+   ]
+  },
+  "P-049": {
+   "tool": "Place app geocode result signals",
+   "gaps": [
+    "composite confidence scoring",
+    "spatial implausibility engine",
+    "batch reports"
+   ]
+  },
+  "Q-026": {
+   "tool": "Data app guided import with preview and validation",
+   "gaps": [
+    "guided import wizard UI (preview-before-commit flow)"
+   ]
+  },
+  "R-008": {
+   "tool": "Research app Clark-Evans nearest-neighbor point pattern test with a Monte Carlo null",
+   "gaps": [
+    "Ripley K function",
+    "quadrat analysis"
+   ]
+  },
+  "R-019": {
+   "tool": "Stats: linked distribution graphics",
+   "gaps": [
+    "no box/violin/ECDF or brush-to-map link"
+   ]
+  },
+  "R-022": {
+   "tool": "Research app bootstrap confidence intervals for means and proportions (deterministic seeded)",
+   "gaps": [
+    "spatial block bootstrap",
+    "cross-validation framework"
+   ]
+  },
+  "R-041": {
+   "tool": "Stats: attribute descriptive engine",
+   "gaps": [
+    "no polygon-over-raster zonal extraction"
+   ]
+  },
+  "S-038": {
+   "tool": "API Playground: per-request latency capture",
+   "gaps": [
+    "no aggregate SLO views or alerting"
+   ]
+  },
+  "T-001": {
+   "tool": "Reports: section-toggled report canvas",
+   "gaps": [
+    "fixed section order",
+    "no drag-drop page grid or undo-redo"
+   ]
+  },
+  "T-003": {
+   "tool": "Reports: dynamic attribute inventory tables",
+   "gaps": [
+    "no sort/filter expressions or footer statistics"
+   ]
+  },
+  "T-012": {
+   "tool": "Layout: per-sheet legend and bound text",
+   "gaps": [
+    "not per-feature atlas pages"
+   ]
+  },
+  "T-039": {
+   "tool": "Reports: report definitions with timestamps",
+   "gaps": [
+    "no version history or diff view"
+   ]
+  },
+  "T-044": {
+   "tool": "Reports: lineage-aware composition",
+   "gaps": [
+    "ships as one HTML/JSON doc, no packaged manifest"
+   ]
+  },
+  "U-042": {
+   "tool": "Help app: human-readable API reference",
+   "gaps": [
+    "no machine-readable OpenAPI document",
+    "no API versioning or deprecation policy"
+   ]
+  },
+  "U-045": {
+   "tool": "API Playground: in-app developer sandbox",
+   "gaps": [
+    "not an isolated per-developer environment"
+   ]
+  },
+  "V-001": {
+   "tool": "Disaster app bathtub inundation screening",
+   "gaps": [
+    "screening only, no hydrodynamic routing",
+    "requires user DEM grid"
+   ]
+  },
+  "V-002": {
+   "tool": "Geohaz app live USGS earthquake exposure (magnitude classes, radius exposure, honest declared total)",
+   "gaps": [
+    "ShakeMap integration",
+    "ground motion or damage models"
+   ]
+  },
+  "V-003": {
+   "tool": "Geohaz app slope-only landslide susceptibility prototype",
+   "gaps": [
+    "lithology, rainfall and curvature factors",
+    "calibration with frequency ratio or logistic regression"
+   ]
+  },
+  "V-004": {
+   "tool": "Ag app Fosberg Fire Weather Index from real hourly wind, temperature and humidity",
+   "gaps": [
+    "fire behavior models",
+    "fuel layer integration"
+   ]
+  },
+  "V-005": {
+   "tool": "Disaster app cyclone wind footprint",
+   "gaps": [
+    "steady-state symmetric vortex",
+    "no track history or surge overlay"
+   ]
+  },
+  "V-007": {
+   "tool": "Workflows: hazard exposure census + Geohaz app buffer and earthquake exposure lists",
+   "gaps": [
+    "no exposure schema editor",
+    "no loss estimation"
+   ]
+  },
+  "V-018": {
+   "tool": "Disaster app evacuation accessibility; Geohaz capacity-aware shelter assignment",
+   "gaps": [
+    "network-based routing",
+    "great-circle plus detour factor, not graph routing"
+   ]
+  },
+  "V-019": {
+   "tool": "Workflows: hazard zone activation input",
+   "gaps": [
+    "no zone versioning",
+    "no address crosswalks"
+   ]
+  },
+  "V-023": {
+   "tool": "Disaster app shelter capacity allocation",
+   "gaps": [
+    "allocation only, no persistent shelter registry"
+   ]
+  },
+  "V-029": {
+   "tool": "Disaster app readiness audit",
+   "gaps": [
+    "self-assessment checklist, not an exercise simulator"
+   ]
+  },
+  "W-002": {
+   "tool": "Research app keyed AOI change summary with a geometry fallback and honest upper bounds",
+   "gaps": [
+    "imagery pixel change detection",
+    "spectral index change"
+   ]
+  },
+  "W-011": {
+   "tool": "Intel app watchlist proximity monitor",
+   "gaps": [
+    "static positions only",
+    "no automated tracking or feeds"
+   ]
+  },
+  "W-018": {
+   "tool": "Intel app patrol corridor coverage",
+   "gaps": [
+    "corridor is a segment-rectangle approximation",
+    "static route input"
+   ]
+  },
+  "W-031": {
+   "tool": "Converter + measure",
+   "gaps": [
+    "USNG and national grid reference systems (MGRS shipped v1.1.0)",
+    "batch conversion",
+    "datum transformation parameters"
+   ]
+  },
+  "W-032": {
+   "tool": "Research app line of sight with Earth curvature and refraction k",
+   "gaps": [
+    "full viewshed raster",
+    "illumination modeling"
+   ]
+  },
+  "W-033": {
+   "tool": "Search app: place verification lookup",
+   "gaps": [
+    "no media register or provenance records"
+   ]
+  },
+  "X-001": {
+   "tool": "Cadastre: fabric analysis (read-only)",
+   "gaps": [
+    "no shared-boundary editing or COGO entry"
+   ]
+  },
+  "X-013": {
+   "tool": "Cadastre: subdivision review facts",
+   "gaps": [
+    "no subdivision rules (lot size, frontage)"
+   ]
+  },
+  "X-019": {
+   "tool": "Cadastre: parcel inquiry lookup",
+   "gaps": [
+    "no public-facing viewer or disclosure controls"
+   ]
+  },
+  "X-021": {
+   "tool": "Cadastre: overlap suspect review",
+   "gaps": [
+    "centroid approximation, no polygon clipping",
+    "no map overlay of overlap geometry"
+   ]
+  },
+  "Y-001": {
+   "tool": "Network: transport graph construction",
+   "gaps": [
+    "no versioned snapshots or source conflation"
+   ]
+  },
+  "Y-022": {
+   "tool": "Network: interval segmentation primitive",
+   "gaps": [
+    "no condition data model or ratings"
+   ]
+  },
+  "Y-030": {
+   "tool": "Network: disruption stress analysis inputs",
+   "gaps": [
+    "no scenario simulation or rerouting"
+   ]
+  },
+  "Z-011": {
+   "tool": "Network: pipe network connectivity + Energy app Voronoi catchment zones",
+   "gaps": [
+    "no hydraulics or pressure solvers",
+    "no directed or switch-aware tracing"
+   ]
+  },
+  "Z-012": {
+   "tool": "Network: network mapping and lengths",
+   "gaps": [
+    "no hydraulics or facilities schema"
+   ]
+  },
+  "Z-014": {
+   "tool": "Energy app demand proxy zones from polygon area and population weights",
+   "gaps": [
+    "metered consumption data",
+    "weather-driven load models"
+   ]
+  },
+  "Z-016": {
+   "tool": "Energy app solar position, air mass and clear-sky irradiance and daily insolation",
+   "gaps": [
+    "satellite-derived actual irradiance",
+    "weather-adjusted PV output",
+    "shading geometry"
+   ]
+  },
+  "Z-018": {
+   "tool": "Energy app wind rose from real Open-Meteo hourly wind with calm and invalid-row accounting",
+   "gaps": [
+    "offshore-specific wind datasets",
+    "measure-correlate-predict"
+   ]
+  },
+  "Z-019": {
+   "tool": "Energy app terrain profile sampling along a line with max gradient flag",
+   "gaps": [
+    "sag and clearance math",
+    "LiDAR point profiles"
+   ]
+  }
+ }
+}

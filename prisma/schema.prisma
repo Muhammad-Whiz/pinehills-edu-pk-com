@@ -1,0 +1,129 @@
+// Pine Hills INAHS - canonical schema (SQLite).
+// Rules: no Prisma scalar lists (store JSON strings), no Json fields.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Program {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  department  String
+  level       String
+  duration    String
+  eligibility String
+  ageLimit    String?
+  intakes     String?
+  feeTotal    Int?
+  feeNote     String?
+  description String
+  careers     String?
+  image       String   @default("")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model FacultyMember {
+  id         String  @id @default(cuid())
+  name       String
+  role       String
+  title      String?
+  department String?
+  bio        String?
+  photo      String?
+  initials   String?
+  isLeader   Boolean @default(false)
+  order      Int     @default(0)
+  published  Boolean @default(true)
+}
+
+model BoardMember {
+  id    String @id @default(cuid())
+  name  String
+  role  String
+  order Int    @default(0)
+}
+
+model NewsPost {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  category  String
+  excerpt   String
+  body      String
+  readMins  Int      @default(2)
+  image     String?
+  author    String   @default("Pine Hills Editorial")
+  date      DateTime
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model GalleryItem {
+  id       String @id @default(cuid())
+  title    String
+  category String
+  image    String
+  order    Int    @default(0)
+}
+
+model Application {
+  id                String   @id @default(cuid())
+  ref               String   @unique
+  fullName          String
+  email             String
+  phone             String
+  gender            String
+  dob               String?
+  cnic              String
+  program           String
+  guardianName      String
+  guardianPhone     String?
+  address           String
+  city              String?
+  prevSchool        String
+  prevQualification String
+  prevMarks         String
+  remarks           String?
+  status            String   @default("NEW")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model SiteContent {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Stat {
+  id     String @id @default(cuid())
+  label  String
+  value  Int
+  suffix String @default("")
+  order  Int    @default(0)
+}
