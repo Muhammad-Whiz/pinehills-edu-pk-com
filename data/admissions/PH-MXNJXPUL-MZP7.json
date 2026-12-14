@@ -1,0 +1,22 @@
+{
+  "id": "cmxnjxpul0005n2p6rwhydi5f",
+  "ref": "PH-MXNJXPUL-MZP7",
+  "fullName": "Durability Probe",
+  "email": "durability-probe@pinehills-test.example",
+  "phone": "+92 300 1234567",
+  "gender": "Male",
+  "dob": null,
+  "cnic": "17301-1234567-0",
+  "program": "BS Nursing",
+  "guardianName": "Probe Guardian",
+  "guardianPhone": "+92 300 7654321",
+  "address": "Durability Test Lane, Abbottabad",
+  "city": "Abbottabad",
+  "prevSchool": "Probe High School",
+  "prevQualification": "FSc Pre-Medical",
+  "prevMarks": "85%",
+  "remarks": "Automated durability verification row.",
+  "status": "NEW",
+  "createdAt": "2026-12-14T17:33:55.102Z",
+  "updatedAt": "2026-12-14T17:33:55.102Z"
+}
