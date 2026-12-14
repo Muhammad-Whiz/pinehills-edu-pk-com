@@ -225,6 +225,7 @@ export default function AdminFacultyPage() {
                         alt={`Photo of ${f.name}`}
                         width={40}
                         height={40}
+                        sizes="40px"
                         className="h-10 w-10 rounded-full object-cover"
                       />
                     ) : (

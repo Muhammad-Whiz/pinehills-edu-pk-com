@@ -93,6 +93,7 @@ export function SiteHeader() {
               alt="Pine Hills INAHS logo"
               width={44}
               height={44}
+              sizes="44px"
               className="h-11 w-11 object-contain"
               priority
             />

@@ -81,6 +81,7 @@ export default function RecognitionPage() {
                     alt={`${partner.name} logo`}
                     width={72}
                     height={72}
+                    sizes="72px"
                     className="max-h-16 w-auto object-contain"
                   />
                 </div>
@@ -139,6 +140,7 @@ export default function RecognitionPage() {
                       alt={`${h.name} logo`}
                       width={120}
                       height={48}
+                      sizes="120px"
                       className="max-h-12 w-auto object-contain opacity-90"
                     />
                   </div>

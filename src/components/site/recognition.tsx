@@ -47,7 +47,7 @@ export function RecognitionGrid({ tone = 'light' }: { tone?: 'light' | 'dark' })
             dark ? 'bg-pine-900' : 'bg-cream'
           }`}
         >
-          <Image src={p.src} alt={p.alt} width={120} height={60} className="max-h-14 w-auto object-contain opacity-80 grayscale transition-all duration-500 hover:grayscale-0" />
+          <Image src={p.src} alt={p.alt} width={120} height={60} sizes="120px" className="max-h-14 w-auto object-contain opacity-80 grayscale transition-all duration-500 hover:grayscale-0" />
         </div>
       ))}
     </Reveal>

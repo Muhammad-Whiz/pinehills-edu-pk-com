@@ -32,10 +32,13 @@ export default async function HomePage() {
           className="absolute inset-0 h-full w-full object-cover"
           src="/videos/hero-sunset.mp4"
           poster="/videos/hero-poster.jpg"
+          preload="metadata"
           autoPlay
           muted
           loop
           playsInline
+          disablePictureInPicture
+          disableRemotePlayback
           aria-label="Campus film: Pine Hills at sunset"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-pine-950/80 via-pine-950/45 to-pine-950/90" aria-hidden />

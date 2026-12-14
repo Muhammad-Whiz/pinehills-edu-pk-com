@@ -77,14 +77,14 @@ export function GalleryFilter({ items }: { items: GalleryEntry[] }) {
                 className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-pine-950/85 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="absolute inset-0 bg-gradient-to-t from-pine-950/85 via-transparent to-transparent opacity-100 transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100"
                 aria-hidden
               />
-              <figcaption className="absolute inset-x-0 bottom-0 translate-y-3 p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 opacity-100 transition-all duration-500 md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
                 <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
                   {item.category}
                 </span>
-                <span className="mt-1 block text-sm font-semibold text-cream">{item.title}</span>
+                <span className="mt-1 block text-xs font-semibold text-cream md:text-sm">{item.title}</span>
               </figcaption>
             </div>
           </figure>

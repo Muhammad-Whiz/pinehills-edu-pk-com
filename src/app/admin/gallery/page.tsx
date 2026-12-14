@@ -182,6 +182,7 @@ export default function AdminGalleryPage() {
                   alt={g.title}
                   width={600}
                   height={400}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="h-full w-full object-cover"
                 />
                 <span className="absolute left-2 top-2">

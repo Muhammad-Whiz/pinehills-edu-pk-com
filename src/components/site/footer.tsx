@@ -43,7 +43,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1600px] gap-10 px-5 pb-10 pt-12 md:grid-cols-2 md:px-10 lg:grid-cols-4">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <Image src="/real-assets/logo.png" alt="Pine Hills INAHS logo" width={40} height={40} className="h-10 w-10 object-contain" />
+            <Image src="/real-assets/logo.png" alt="Pine Hills INAHS logo" width={40} height={40} sizes="40px" className="h-10 w-10 object-contain" />
             <div className="leading-tight">
               <p className="display-tight text-lg font-medium">Pine Hills</p>
               <p className="text-[11px] uppercase tracking-[0.2em] text-cream/60">

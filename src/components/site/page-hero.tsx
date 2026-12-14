@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { SplitText } from '@/components/motion/split-text'
 import { Reveal } from '@/components/motion/reveal'
 
@@ -24,7 +25,7 @@ export function PageHero({ kicker, title, intro, crumbs, tone = 'pine', image, c
     >
       {image && (
         <div className="absolute inset-0 opacity-[0.16]" aria-hidden>
-          <img src={image} alt="" className="h-full w-full object-cover" />
+          <Image src={image} alt="" fill sizes="100vw" className="h-full w-full object-cover" />
         </div>
       )}
       {tone === 'gold' && (
