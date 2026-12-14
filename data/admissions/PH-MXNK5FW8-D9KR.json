@@ -1,0 +1,22 @@
+{
+  "id": "cmxnk5fwa001rn2dc0wic8coz",
+  "ref": "PH-MXNK5FW8-D9KR",
+  "fullName": "Browser Golden Path",
+  "email": "golden-path@pinehills-test.example",
+  "phone": "+92 300 4445555",
+  "gender": "Male",
+  "dob": null,
+  "cnic": "17301-9999999-5",
+  "program": "BS Nursing (Generic)",
+  "guardianName": "Golden Guardian",
+  "guardianPhone": null,
+  "address": "Golden Path Street, Abbottabad",
+  "city": "Abbottabad",
+  "prevSchool": "Golden Path College",
+  "prevQualification": "F.Sc Pre-Medical",
+  "prevMarks": "87",
+  "remarks": null,
+  "status": "NEW",
+  "createdAt": "2026-12-14T17:39:55.450Z",
+  "updatedAt": "2026-12-14T17:39:55.450Z"
+}
