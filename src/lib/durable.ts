@@ -249,3 +249,67 @@ export async function durableAfter(
   const name = DURABLE_COLLECTION_BY_MODEL[model]
   if (name) return durableCollectionSyncSoon(name, readRows)
 }
+
+// ---------- Uploaded media (binary files on the data branch) ----------
+//
+// Uploads live in data/media/ on the data branch. The repo is private, so
+// public serving goes through GET /api/media/<file>, which proxies the raw
+// bytes with long-lived immutable cache headers (upload filenames embed a
+// content hash, so a name never changes content).
+
+export interface MediaFileMeta {
+  file: string
+  size: number
+}
+
+export async function mediaList(): Promise<MediaFileMeta[]> {
+  if (!durableEnabled()) return []
+  const res = await ghRequest('data/media', 'GET')
+  if (res.status === 404) return []
+  if (res.status !== 200 || !Array.isArray(res.data)) {
+    throw new Error(`media LIST data/media: HTTP ${res.status}`)
+  }
+  return (res.data as { name?: string; type?: string; size?: number }[])
+    .filter((e) => e && e.type === 'file' && typeof e.name === 'string' && e.name.length > 0)
+    .map((e) => ({ file: e.name as string, size: typeof e.size === 'number' ? e.size : 0 }))
+}
+
+export async function mediaPutBinary(file: string, bytes: Buffer): Promise<void> {
+  if (!durableEnabled()) {
+    throw new Error('durable media disabled: GITHUB_TOKEN/GITHUB_REPO missing')
+  }
+  const cur = await ghRequest(`data/media/${file}`, 'GET')
+  const sha = cur.status === 200 ? shaOf(cur) : undefined
+  const res = await ghRequest(`data/media/${file}`, 'PUT', {
+    message: `media: upload ${file}`,
+    content: bytes.toString('base64'),
+    branch: BRANCH,
+    sha,
+  })
+  console.log(`[durable] media PUT data/media/${file} -> HTTP ${res.status}`)
+  if (res.status === 200 || res.status === 201) return
+  throw new Error(`media PUT data/media/${file}: HTTP ${res.status}`)
+}
+
+export async function mediaRemove(file: string): Promise<void> {
+  if (!durableEnabled()) return
+  await durableRemove(`data/media/${file}`, `media: remove ${file}`)
+}
+
+// Raw fetch of file bytes for the public /api/media proxy (Accept raw).
+export async function mediaGetBinary(file: string): Promise<Buffer | null> {
+  if (!durableEnabled()) return null
+  const url = `${API}/repos/${REPO}/contents/data/media/${file}?ref=${BRANCH}`
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${TOKEN}`,
+      Accept: 'application/vnd.github.raw',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'pinehills-edu-pk-com',
+    },
+    cache: 'no-store',
+  })
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`media GET data/media/${file}: HTTP ${res.status}`)
+  return Buffer.from(await res.arrayBuffer())
+}
