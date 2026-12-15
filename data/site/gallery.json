@@ -4,14 +4,14 @@
     "title": "The Pine Hills Campus",
     "category": "Campus",
     "image": "/real-assets/campus-inhas.jpg",
-    "order": 2
+    "order": 1
   },
   {
     "id": "cmxoweil70017qaxa0uwn1cvw",
     "title": "Library & e-Library",
     "category": "Facilities",
     "image": "/real-assets/campus-library.jpg",
-    "order": 1
+    "order": 2
   },
   {
     "id": "cmxoweil70018qaxat0h6ef5h",
