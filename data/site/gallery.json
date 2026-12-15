@@ -1,0 +1,100 @@
+[
+  {
+    "id": "cmxoweil70016qaxaw0hbq4x2",
+    "title": "The Pine Hills Campus",
+    "category": "Campus",
+    "image": "/real-assets/campus-inhas.jpg",
+    "order": 2
+  },
+  {
+    "id": "cmxoweil70017qaxa0uwn1cvw",
+    "title": "Library & e-Library",
+    "category": "Facilities",
+    "image": "/real-assets/campus-library.jpg",
+    "order": 1
+  },
+  {
+    "id": "cmxoweil70018qaxat0h6ef5h",
+    "title": "Skill & Simulation Labs",
+    "category": "Facilities",
+    "image": "/real-assets/campus-lab.jpg",
+    "order": 3
+  },
+  {
+    "id": "cmxoweil70019qaxartdjjt5n",
+    "title": "Sports & Societies",
+    "category": "Student Life",
+    "image": "/real-assets/campus-sports.jpg",
+    "order": 4
+  },
+  {
+    "id": "cmxoweil7001aqaxanc0grodl",
+    "title": "Capping Ceremony",
+    "category": "Events",
+    "image": "/real-assets/event-1.webp",
+    "order": 5
+  },
+  {
+    "id": "cmxoweil7001bqaxajrsy4n05",
+    "title": "Campus Event",
+    "category": "Events",
+    "image": "/real-assets/event-3.webp",
+    "order": 6
+  },
+  {
+    "id": "cmxoweil7001cqaxauyqq9w71",
+    "title": "Campus Event",
+    "category": "Events",
+    "image": "/real-assets/event-5.webp",
+    "order": 7
+  },
+  {
+    "id": "cmxoweil7001dqaxa35tci13l",
+    "title": "Clinical Rotation",
+    "category": "Clinical",
+    "image": "/real-assets/clinical-1.webp",
+    "order": 8
+  },
+  {
+    "id": "cmxoweil7001eqaxac6rcrenn",
+    "title": "Ward Practice",
+    "category": "Clinical",
+    "image": "/real-assets/clinical-2.jpg",
+    "order": 9
+  },
+  {
+    "id": "cmxoweil7001fqaxapnjldf2r",
+    "title": "Campus Wide",
+    "category": "Campus",
+    "image": "/real-assets/campus-wide.jpg",
+    "order": 10
+  },
+  {
+    "id": "cmxoweil7001gqaxae5vghtrt",
+    "title": "Campus Grounds",
+    "category": "Campus",
+    "image": "/real-assets/campus-1.webp",
+    "order": 11
+  },
+  {
+    "id": "cmxoweil7001hqaxabn8p8xhq",
+    "title": "Study Spaces",
+    "category": "Campus",
+    "image": "/real-assets/campus-2.webp",
+    "order": 12
+  },
+  {
+    "id": "cmxoweil7001iqaxawk0ca0g4",
+    "title": "Campus Life",
+    "category": "Student Life",
+    "image": "/real-assets/campus-3.webp",
+    "order": 13
+  },
+  {
+    "id": "cmxoweil7001jqaxampfif147",
+    "title": "Nursing Practice",
+    "category": "Clinical",
+    "image": "/real-assets/nursing-college.jpg",
+    "order": 14
+  }
+]
