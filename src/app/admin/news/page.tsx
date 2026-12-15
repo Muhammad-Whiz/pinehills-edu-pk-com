@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { apiJson, formatDate, slugify, type NewsRow } from '@/lib/admin-client'
+import { MediaPicker, MediaPreview } from '@/components/admin/media-picker'
 import { EmptyState, ErrorNote, PageHeader, SkeletonRows } from '@/components/admin/kit'
 import { useToast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
@@ -400,15 +401,21 @@ export default function AdminNewsPage() {
                 className="mt-1.5 border-pine-700/40 bg-cream/50"
               />
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <Label htmlFor="news-image" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-pine-700">Image path</Label>
-              <Input
-                id="news-image"
-                value={form.image}
-                onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))}
-                className="mt-1.5 border-pine-700/40 bg-cream/50 font-mono text-sm"
-                placeholder="/real-assets/news/capping-2026.jpg"
-              />
+              <div className="mt-1.5 flex items-stretch gap-3">
+                <div className="min-w-0 flex-1">
+                  <Input
+                    id="news-image"
+                    value={form.image}
+                    onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))}
+                    className="border-pine-700/40 bg-cream/50 font-mono text-sm"
+                    placeholder="/real-assets/news/capping-2026.jpg"
+                  />
+                  <MediaPicker id="news-image" value={form.image} onChange={(path) => setForm((f) => ({ ...f, image: path }))} />
+                </div>
+                <MediaPreview value={form.image} className="h-20 w-32 shrink-0" />
+              </div>
             </div>
             <div>
               <Label htmlFor="news-author" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-pine-700">Author</Label>

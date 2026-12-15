@@ -3,8 +3,9 @@
 // Gallery manager: image card grid with create/edit dialog and safe delete.
 import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, ChevronUp, Pencil, Plus, Trash2 } from 'lucide-react'
 import { apiJson, type GalleryRow } from '@/lib/admin-client'
+import { MediaPicker, MediaPreview } from '@/components/admin/media-picker'
 import { EmptyState, ErrorNote, PageHeader, SkeletonCards } from '@/components/admin/kit'
 import { useToast } from '@/hooks/use-toast'
 import { Badge } from '@/components/ui/badge'
@@ -83,6 +84,7 @@ export default function AdminGalleryPage() {
   const [saving, setSaving] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<GalleryRow | null>(null)
   const [deleting, setDeleting] = useState(false)
+  const [reordering, setReordering] = useState(false)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -153,6 +155,52 @@ export default function AdminGalleryPage() {
     }
   }
 
+  // Move the item at `index` one slot up (dir -1) or down (dir +1) in the
+  // server-sorted list. Equal order values (ties) are resolved by rewriting
+  // the whole list to sequential positions so the visual order always sticks.
+  async function move(index: number, dir: -1 | 1) {
+    if (reordering) return
+    const j = index + dir
+    if (j < 0 || j >= items.length) return
+    setReordering(true)
+    try {
+      const a = items[index]
+      const b = items[j]
+      if (a.order !== b.order) {
+        await Promise.all([
+          apiJson<{ message: string }>(`/api/admin/gallery/${a.id}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ order: b.order }),
+          }),
+          apiJson<{ message: string }>(`/api/admin/gallery/${b.id}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ order: a.order }),
+          }),
+        ])
+      } else {
+        const arr = [...items]
+        ;[arr[index], arr[j]] = [arr[j], arr[index]]
+        await Promise.all(
+          arr.map((it, i) =>
+            apiJson<{ message: string }>(`/api/admin/gallery/${it.id}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ order: i }),
+            }),
+          ),
+        )
+      }
+      await load()
+    } catch (e) {
+      toast({
+        title: 'Reorder failed',
+        description: e instanceof Error ? e.message : 'Unknown error',
+        variant: 'destructive',
+      })
+    } finally {
+      setReordering(false)
+    }
+  }
+
   const editing = editor !== null
 
   return (
@@ -174,7 +222,7 @@ export default function AdminGalleryPage() {
         <SkeletonCards cards={6} />
       ) : items.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((g) => (
+          {items.map((g, index) => (
             <article key={g.id} className="group overflow-hidden border border-line-light bg-white">
               <div className="relative aspect-[3/2] bg-sand/60">
                 <Image
@@ -187,6 +235,30 @@ export default function AdminGalleryPage() {
                 />
                 <span className="absolute left-2 top-2">
                   <Badge className="border-pine-700/50 bg-pine-950/80 text-cream hover:bg-pine-950/80">{g.category}</Badge>
+                </span>
+                <span className="absolute right-2 top-2 flex flex-col gap-1">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={reordering || index === 0}
+                    onClick={() => void move(index, -1)}
+                    aria-label={`Move ${g.title} earlier`}
+                    className="h-7 w-7 bg-pine-950/70 p-0 text-cream hover:bg-pine-950 hover:text-gold disabled:opacity-40"
+                  >
+                    <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    disabled={reordering || index === items.length - 1}
+                    onClick={() => void move(index, 1)}
+                    aria-label={`Move ${g.title} later`}
+                    className="h-7 w-7 bg-pine-950/70 p-0 text-cream hover:bg-pine-950 hover:text-gold disabled:opacity-40"
+                  >
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  </Button>
                 </span>
               </div>
               <div className="flex items-start justify-between gap-2 p-4">
@@ -262,15 +334,21 @@ export default function AdminGalleryPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <Label htmlFor="gal-image" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-pine-700">Image path *</Label>
-              <Input
-                id="gal-image"
-                value={form.image}
-                onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))}
-                className="mt-1.5 border-pine-700/40 bg-cream/50 font-mono text-sm"
-                placeholder="/real-assets/gallery/capping-2026.jpg"
-              />
+              <div className="mt-1.5 flex items-stretch gap-3">
+                <div className="min-w-0 flex-1">
+                  <Input
+                    id="gal-image"
+                    value={form.image}
+                    onChange={(e) => setForm((f) => ({ ...f, image: e.target.value }))}
+                    className="border-pine-700/40 bg-cream/50 font-mono text-sm"
+                    placeholder="/real-assets/gallery/capping-2026.jpg"
+                  />
+                  <MediaPicker id="gal-image" value={form.image} onChange={(path) => setForm((f) => ({ ...f, image: path }))} />
+                </div>
+                <MediaPreview value={form.image} className="h-20 w-32 shrink-0" />
+              </div>
             </div>
             <div>
               <Label htmlFor="gal-order" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-pine-700">Display order</Label>
