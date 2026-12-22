@@ -10,6 +10,14 @@
 
 </div>
 
+<div align="center">
+
+### Live demo
+
+**[Open the live site here](https://pinehills-edu-pk-com-seven.vercel.app)**
+
+</div>
+
 ## About
 
 The official website of Pine Hills Institute of Nursing & Health Sciences (INAHS), Abbottabad — a KMU-affiliated nursing and allied health institute serving students for more than 40 years. Where compassion meets excellence.
