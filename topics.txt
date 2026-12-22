@@ -1,0 +1,1 @@
+nextjs,typescript,school-website,nursing,education,pakistan,abbottabad
